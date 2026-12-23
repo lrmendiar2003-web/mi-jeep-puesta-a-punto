@@ -14,7 +14,7 @@ jobs:
       - name: Compilar APK con Buildozer oficial
         run: |
           docker pull ghcr.io/kivy/buildozer:latest
-          docker run --rm -v "$PWD":/home/user/hostcwd --entrypoint bash ghcr.io/kivy/buildozer:latest -c "cd /home/user/hostcwd && python3 -c \"import pathlib,buildozer.targets.android as m; p=pathlib.Path(m.__file__); t=p.read_text(); p.write_text(t.replace('build_tools_versions.append(parse(version))', 'build_tools_versions.append(parse(version)) if chr(45) not in version else None'))\" && buildozer android debug"
+          docker run --rm --user user -v "$PWD":/home/user/hostcwd --entrypoint bash ghcr.io/kivy/buildozer:latest -c "cd /home/user/hostcwd && python3 -c \"import pathlib,buildozer.targets.android as m; p=pathlib.Path(m.__file__); t=p.read_text(); p.write_text(t.replace('build_tools_versions.append(parse(version))', 'build_tools_versions.append(parse(version)) if chr(45) not in version else None'))\" && buildozer android debug"
           sudo chown -R $USER bin || true
 
       - name: Guardar APK pa descargar
