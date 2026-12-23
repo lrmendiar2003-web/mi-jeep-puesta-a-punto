@@ -13,8 +13,8 @@ jobs:
 
       - name: Compilar APK con Buildozer oficial
         run: |
-          docker pull ghcr.io/kivy/buildozer:latest
-          docker run --rm -v "$PWD":/home/user/hostcwd ghcr.io/kivy/buildozer:latest android debug
+          docker pull ghcr.io/kivy/buildozer:1.5.1
+          docker run --rm -v "$PWD":/home/user/hostcwd ghcr.io/kivy/buildozer:1.5.1 android debug
           sudo chown -R $USER bin || true
 
       - name: Guardar APK pa descargar
