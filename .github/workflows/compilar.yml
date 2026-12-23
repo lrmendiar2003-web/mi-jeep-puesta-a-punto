@@ -11,11 +11,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Compilar APK con Buildozer
-        uses: ArtemSBulgakov/buildozer-action@v1
-        with:
-          workdir: .
-          buildozer_version: stable
+      - name: Compilar APK con Buildozer oficial
+        run: |
+          docker pull ghcr.io/kivy/buildozer:latest
+          docker run --rm -v "$PWD":/home/user/hostcwd ghcr.io/kivy/buildozer:latest android debug
+          sudo chown -R $USER bin || true
 
       - name: Guardar APK pa descargar
         uses: actions/upload-artifact@v4
